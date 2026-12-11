@@ -698,7 +698,7 @@
     .wbd-card{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:16px;border-radius:16px;background:#fff;overflow:hidden}
     .wbd-big{margin:0;font-size:34px;line-height:40px;font-weight:700;color:#1f1f22;white-space:nowrap}
     .wbd-cap{margin:4px 0 0;font-size:13px;line-height:18px;color:#6b7280;white-space:nowrap}
-    .wbd-chart{position:relative;flex:1 1 0;height:auto;min-height:160px;margin:35px -16px -16px;border-radius:16px 16px 0 0;background:rgba(240,240,242,.5);overflow:hidden}
+    .wbd-chart{position:relative;flex:1 1 0;height:auto;min-height:160px;margin:24px -16px -16px;border-radius:16px 16px 0 0;background:rgba(240,240,242,.5);overflow:hidden}
     .wbd-grid{position:absolute;inset:0;display:flex;justify-content:space-between}
     .wbd-grid i{width:1px;background:#fff}
     .wbd-grid{display:none}
@@ -736,8 +736,8 @@
       html.rs-home main > :first-child{grid-row:1}
       html.rs-home main > .lg\:flex-row.gap-2,html.rs-home main > .flex.flex-col.gap-4{display:contents!important}
       html.rs-home main > .lg\:flex-row.gap-2 > .flex-1{grid-column:1 / -1;grid-row:2;min-width:0}
-      html.rs-home main > .lg\:flex-row.gap-2 > section{grid-column:7 / span 2;grid-row:3;width:auto!important;min-width:0}
-      html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title){grid-column:1 / span 6;grid-row:3;min-width:0}
+      html.rs-home main > .lg\:flex-row.gap-2 > section{grid-column:1 / span 2;grid-row:3;width:auto!important;min-width:0}
+      html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title){grid-column:3 / span 6;grid-row:3;min-width:0}
       html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title){display:flex}
       html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title) > section{flex:1 1 auto;min-width:0}
       html.rs-home main > .flex.flex-col.gap-4 > div:has(#strategy-title){grid-column:1 / -1;grid-row:4;min-width:0}
@@ -748,8 +748,8 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211m"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211m">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211o"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211o">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -875,9 +875,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261211m"></script>
-    <script src="./assistant.js?v=20261211m"></script>
-    <script src="./research.js?v=20261211m"></script>
+    <script src="./create-modal.js?v=20261211o"></script>
+    <script src="./assistant.js?v=20261211o"></script>
+    <script src="./research.js?v=20261211o"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';
@@ -901,6 +901,18 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
   </head>
   <body>
     <div id="root"></div>
+<script>
+// Приветствие вместо «Обзор» на главной: меняется по времени суток
+(()=>{const G=['Доброе утро','Добрый день','Добрый вечер','Доброй ночи'];
+const now=()=>{const h=new Date().getHours();return h>=5&&h<12?G[0]:h>=12&&h<18?G[1]:h>=18&&h<23?G[2]:G[3]};
+const run=()=>{const h=location.hash;if(h&&h!=='#/'&&h!=='#')return;
+const el=document.querySelector('main h1');if(!el)return;
+const t=Array.from(el.childNodes).find(n=>n.nodeType===3);if(!t)return;
+const v=t.nodeValue.trim();if(v!=='Обзор'&&!G.includes(v))return;
+const g=now();if(v!==g)t.nodeValue=g};
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(run,60000);window.addEventListener('hashchange',run);run()})();
+</script>
 <div id="rs-narrow" role="alert"><div class="b"><div class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h1>Откройте на большом мониторе</h1><p>Пожалуйста, откройте кабинет на экране шириной более 1200 px — так все страницы отображаются корректно.</p></div></div>
   </body>
 </html>
