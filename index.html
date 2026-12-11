@@ -721,6 +721,7 @@
     .wbd-dot:hover,.wbd-dot:focus-visible{box-shadow:0 0 0 5px rgba(37,99,235,.22)}
     .wbd-tip{position:fixed;z-index:1500;width:340px;box-sizing:border-box;padding:16px;border-radius:20px;background:#000;color:#fff;transform:translate(-100%,-50%);pointer-events:none;box-shadow:0 12px 32px rgba(20,20,30,.28)}
     .wbd-tip::after{content:"";position:absolute;left:100%;top:calc(50% + var(--ay,0px));margin-top:-7px;border:7px solid transparent;border-left-color:#000}
+    .wbd-tip.r{transform:translate(0,-50%)}.wbd-tip.r::after{left:auto;right:100%;border-left-color:transparent;border-right-color:#000}
     .wbd-tt{margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700}
     .wbd-tx{margin:0 0 14px;font-size:13px;line-height:20px;color:rgba(255,255,255,.72)}
     .wbd-tx b{font-weight:700;color:#fff}
@@ -728,7 +729,7 @@
     .wbd-dl.down{background:rgba(248,113,113,.18);color:#f87171}
     .wbd-dl.flat{background:rgba(255,255,255,.14);color:#fff}
     .wbd-ts{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700}
-    .wbd-pills{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+    .wbd-pills{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px}
     .wbd-pl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:12px;font-weight:700;color:#fff}
     .wbd-pl span:first-child{box-sizing:border-box;width:100%;padding:6px 0;border-radius:8px;background:#4a4a57;text-align:center;font-size:11px;line-height:14px}
     .wbd-pl.on span:first-child{background:#9C45FD}
@@ -753,8 +754,8 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212c"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261212c">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212f"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261212f">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -880,9 +881,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261212c"></script>
-    <script src="./assistant.js?v=20261212c"></script>
-    <script src="./research.js?v=20261212c"></script>
+    <script src="./create-modal.js?v=20261212f"></script>
+    <script src="./assistant.js?v=20261212f"></script>
+    <script src="./research.js?v=20261212f"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';
