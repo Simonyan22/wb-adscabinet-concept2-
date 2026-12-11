@@ -134,12 +134,13 @@
     document.body.appendChild(d); setTimeout(() => d.remove(), 2600);
   }
   function close() { if (!root || root.classList.contains('out')) return; const r = root; r.classList.add('out'); setTimeout(() => r.remove(), 200); root = null; document.documentElement.classList.remove('ccm-lock'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  function open() {
+  function open(forceTool) {
     if (root) return;
     lastFocus = document.activeElement; S = init();
     // Инструмент по умолчанию — по текущему разделу
     const hs = location.hash || '';
     S.tool = /\/tools\/media/.test(hs) ? 'media' : /\/tools\/influence/.test(hs) ? 'infl' : /\/tools\/outdoor/.test(hs) ? 'out' : 'promo';
+    if (typeof forceTool === 'string' && TOOLS[forceTool]) S.tool = forceTool;
     root = document.createElement('div'); root.className = 'ccm-root'; document.body.appendChild(root);
     document.documentElement.classList.add('ccm-lock');
     render();
@@ -183,5 +184,21 @@
     if (!b || (root && root.contains(b)) || b.textContent.trim() !== 'Создать кампанию') return;
     ev.preventDefault(); ev.stopPropagation(); open();
   }, true);
-  window.wbOpenCreate = open;
+  window.wbOpenCreate = () => open();
+
+  // «Подключить» в «Вкладе каналов» открывает окно создания с нужным инструментом
+  window.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('button');
+    if (!b || (root && root.contains(b)) || b.textContent.trim() !== 'Подключить') return;
+    const h = document.getElementById('channels-title'), sec = h && h.closest('section');
+    if (!sec || !sec.contains(b)) return;
+    let tool = 'promo', el = b.parentElement;
+    while (el && el !== sec) {
+      const t = (el.textContent || '').toLowerCase();
+      const k = /наружн/.test(t) ? 'out' : /инфлюенс|блогер/.test(t) ? 'infl' : /медиа/.test(t) ? 'media' : /продвижен/.test(t) ? 'promo' : null;
+      if (k) { tool = k; break; }
+      el = el.parentElement;
+    }
+    ev.preventDefault(); ev.stopPropagation(); open(tool);
+  }, true);
 })();
