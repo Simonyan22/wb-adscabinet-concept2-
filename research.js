@@ -1738,7 +1738,7 @@
   const BW = [
     { id: 'kpi', name: 'Ключевые метрики', sel: 'main > .lg\\:flex-row.gap-2 > .flex-1', def: 8 },
     { id: 'bonus', name: 'Бонус от продвижения', sel: 'main > .lg\\:flex-row.gap-2 > section', def: 2, fixed: true },
-    { id: 'attention', name: 'Требует внимания', sel: 'main > .flex.flex-col.gap-4 > div:has(#attention-title)', def: 6 },
+    { id: 'attention', name: 'Требует внимания', sel: 'main > .flex.flex-col.gap-4 > div:has(#attention-title)', def: 8 },
     { id: 'strategy', name: 'Стратегии роста', sel: 'main > .flex.flex-col.gap-4 > div:has(#strategy-title)', def: 8 },
     { id: 'channels', name: 'Вклад каналов', sel: 'main > .flex.flex-col.gap-4 > div:has(#channels-title)', def: 8 }
   ];
@@ -1750,10 +1750,10 @@
     ids.forEach(id => { if (!order.includes(id)) order.push(id); });
     return { order, off: s.off || {}, span: s.span || {} };
   };
-  const boardIsDefault = s => s.order.every((id, i) => id === BW[i].id) && !Object.values(s.off).some(Boolean) && !Object.keys(s.span).length;
+  const boardIsDefault = s => s.order.every((id, i) => id === BW[i].id) && !Object.values(s.off).some(Boolean);
   function boardLayout(s) {
     const list = s.order.filter(id => !s.off[id] && bwPresent(id)), spans = {};
-    list.forEach(id => { const w = bwById(id); spans[id] = w.fixed ? 2 : Math.min(8, Math.max(4, s.span[id] || w.def)); });
+    list.forEach(id => { const w = bwById(id); spans[id] = w.fixed ? 2 : w.def; });
     const i = list.indexOf('bonus'); let neigh = null, nextN = false;
     if (i >= 0) { if (i + 1 < list.length) { neigh = list[i + 1]; nextN = true; } else if (i > 0) neigh = list[i - 1]; }
     if (neigh) spans[neigh] = 6;
@@ -1766,6 +1766,11 @@
     let off = '', on = '';
     BW.forEach(w => { if (s.off[w.id]) off += `${P(w.id)}{display:none!important}`; });
     L.list.forEach((id, k) => { on += `${P(id)}{order:${k};grid-column:${id === 'bonus' && L.nextN ? '1 / span 2' : 'span ' + L.spans[id]}}`; });
+    // «Обзор» рядом с «Бонус от продвижения» занимает всю высоту ряда (её задаёт минимальная высота виджета скидки)
+    if (L.neigh === 'kpi') {
+      const K = P('kpi'), KS = K + ' > section[aria-label="Ключевые метрики"]';
+      on += `${K}{display:flex;flex-direction:column}${KS}{flex:1 1 auto;display:flex;flex-direction:column}${KS}::before{flex:0 0 auto!important;width:auto!important}${KS} > div.grid{flex:1 1 auto;grid-auto-rows:minmax(0,1fr)}`;
+    }
     const txt = off + '@media (min-width:1024px){' + on + '}';
     if (st.textContent !== txt) st.textContent = txt;
   }
@@ -1775,7 +1780,10 @@
   .rs-board-btn:hover,.rs-board-btn[aria-expanded=true]{background:#E6E6EA}
   .rs-board-btn:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
   .rs-bp{position:fixed;z-index:1400;width:392px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px;border-radius:24px;background:#fff;box-shadow:0 12px 40px rgba(20,20,30,.18),0 0 0 1px rgba(20,20,30,.05);font-family:Inter,system-ui,sans-serif;color:#1B1B1F;display:flex;flex-direction:column;gap:8px}
-  .rs-bp-h{margin:0;padding:8px 8px 0;font-size:16px;line-height:24px;font-weight:600}
+  .rs-bp-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:10px;background:#F2F2F5;color:#1B1B1F;display:grid;place-items:center;cursor:pointer}
+  .rs-bp-x:hover{background:#E8E8ED}
+  .rs-bp-x:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+  .rs-bp-h{margin:0;padding:8px 48px 0 8px;font-size:16px;line-height:24px;font-weight:600}
   .rs-bp-s{margin:0;padding:0 8px;font-size:13px;line-height:18px;color:#6E6E7A}
   .rs-bp-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;max-height:min(60vh,420px);overflow-y:auto}
   .rs-bp-r{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 8px;border-radius:12px;background:#fff}
@@ -1818,13 +1826,13 @@
     const render = () => {
       const s = boardState(), L = boardLayout(s);
       const ids = s.order.filter(bwPresent);
-      pop.innerHTML = `<h3 class="rs-bp-h">Настроить доску</h3><p class="rs-bp-s">Меняйте порядок перетаскиванием, отключайте виджеты и задавайте ширину от 4 до 8 колонок.</p><ul class="rs-bp-l" role="list"></ul><div class="rs-bp-f"><button type="button" class="rs-bp-rs" ${boardIsDefault(s) ? 'disabled' : ''}>${ERASER}Сбросить настройки</button></div>`;
+      pop.innerHTML = `<button type="button" class="rs-bp-x" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 class="rs-bp-h">Настроить доску</h3><p class="rs-bp-s">Меняйте порядок перетаскиванием, отключайте виджеты. Ширина подбирается автоматически.</p><ul class="rs-bp-l" role="list"></ul><div class="rs-bp-f"><button type="button" class="rs-bp-rs" ${boardIsDefault(s) ? 'disabled' : ''}>${ERASER}Сбросить настройки</button></div>`;
       const ul = pop.querySelector('ul');
       ids.forEach(id => {
         const w = bwById(id), on = !s.off[id], sp = L.spans[id] || (w.fixed ? 2 : Math.min(8, Math.max(4, s.span[id] || w.def)));
         const locked = w.fixed || (L.neigh === id && on);
         const opts = w.fixed ? `<option>2 кол.</option>` : [4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === sp ? 'selected' : ''}>${n} кол.</option>`).join('');
-        const li = el(`<li class="rs-bp-r ${on ? '' : 'off'}" data-id="${id}" draggable="true"><label class="rs-bp-cb"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Показывать: ${esc(w.name)}"><i>${TICK}</i></label><span class="rs-bp-n">${esc(w.name)}</span><select class="rs-bp-w" aria-label="Ширина: ${esc(w.name)}" ${locked || !on ? 'disabled' : ''} title="${w.fixed ? 'Ширина фиксирована: 2 колонки' : locked ? 'Рядом с «Бонус от продвижения» виджет занимает 6 колонок' : 'Ширина виджета'}">${locked && !w.fixed ? '<option>6 кол.</option>' : opts}</select><button type="button" class="rs-bp-g" aria-label="Переместить: ${esc(w.name)}. Стрелки вверх и вниз меняют порядок" title="Перетащите или нажмите ↑ ↓">${GRIP}</button></li>`);
+        const li = el(`<li class="rs-bp-r ${on ? '' : 'off'}" data-id="${id}" draggable="true"><label class="rs-bp-cb"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Показывать: ${esc(w.name)}"><i>${TICK}</i></label><span class="rs-bp-n">${esc(w.name)}</span><button type="button" class="rs-bp-g" aria-label="Переместить: ${esc(w.name)}. Стрелки вверх и вниз меняют порядок" title="Перетащите или нажмите ↑ ↓">${GRIP}</button></li>`);
         ul.appendChild(li);
       });
       const order = () => [...ul.children].map(li => li.dataset.id);
@@ -1852,6 +1860,7 @@
         else return;
         commitOrder(); render(); const n = pop.querySelector(`li[data-id="${id}"] .rs-bp-g`); if (n) n.focus();
       });
+      pop.querySelector('.rs-bp-x').addEventListener('click', () => { close(); btn.focus(); });
       pop.querySelector('.rs-bp-rs').addEventListener('click', () => { store.set('board', null); boardApply(); render(); });
     };
     render();

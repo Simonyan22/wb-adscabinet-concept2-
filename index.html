@@ -689,6 +689,8 @@
   
     /* Заголовки виджетов на главной: одинаковые отступы сверху и снизу */
     main section[aria-labelledby] > div:first-child{padding-top:12px!important;padding-bottom:12px!important}
+    /* Кнопка «Настроить доску» по центру */
+    html main > button:nth-of-type(1){justify-self:center;align-self:center;margin-left:auto!important;margin-right:auto!important;width:fit-content}
     /* Ключевые метрики: без обводки */
     section[aria-label="Ключевые метрики"],section[aria-label="Ключевые метрики"]:focus,section[aria-label="Ключевые метрики"]:focus-visible,section[aria-label="Ключевые метрики"] :focus,section[aria-label="Ключевые метрики"] :focus-visible{outline:none!important;box-shadow:none!important}
     section[aria-label="Ключевые метрики"]{border:0!important}
@@ -750,8 +752,8 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211t"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211t">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211w"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211w">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -877,9 +879,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261211t"></script>
-    <script src="./assistant.js?v=20261211t"></script>
-    <script src="./research.js?v=20261211t"></script>
+    <script src="./create-modal.js?v=20261211w"></script>
+    <script src="./assistant.js?v=20261211w"></script>
+    <script src="./research.js?v=20261211w"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';
@@ -917,6 +919,11 @@ setInterval(run,60000);window.addEventListener('hashchange',run);run()})();
 (()=>{const st=document.createElement('style');st.textContent='section[aria-label="Ключевые метрики"]{position:relative}section[aria-label="Ключевые метрики"] > .wb-per-moved{position:absolute;top:8px;right:12px;z-index:5;margin:0!important}';document.head.appendChild(st);
 const mv=()=>{const sec=document.querySelector('main section[aria-label="Ключевые метрики"]');const sw=document.querySelector('main > div:first-child > div:nth-child(2)');if(!sec||!sw||sec.contains(sw))return;sw.classList.add('wb-per-moved');sec.insertBefore(sw,sec.firstChild)};
 setInterval(mv,400);mv()})();
+</script>
+<script>
+// В «Настроить доску» пункт блока называется «Обзор», как заголовок блока
+(()=>{const run=()=>{document.querySelectorAll('[data-id="kpi"] > span:first-of-type').forEach(s=>{const t=Array.from(s.childNodes).find(n=>n.nodeType===3&&n.nodeValue.trim()==='Ключевые метрики');if(t)t.nodeValue='Обзор'})};
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});run()})();
 </script>
 <div id="rs-narrow" role="alert"><div class="b"><div class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h1>Откройте на большом мониторе</h1><p>Пожалуйста, откройте кабинет на экране шириной более 1200 px — так все страницы отображаются корректно.</p></div></div>
   </body>
