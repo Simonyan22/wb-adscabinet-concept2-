@@ -689,6 +689,11 @@
   
     /* Заголовки виджетов на главной: одинаковые отступы сверху и снизу */
     main section[aria-labelledby] > div:first-child{padding-top:12px!important;padding-bottom:12px!important}
+    /* Ключевые метрики: без обводки */
+    section[aria-label="Ключевые метрики"],section[aria-label="Ключевые метрики"]:focus,section[aria-label="Ключевые метрики"]:focus-visible,section[aria-label="Ключевые метрики"] :focus,section[aria-label="Ключевые метрики"] :focus-visible{outline:none!important;box-shadow:none!important}
+    section[aria-label="Ключевые метрики"]{border:0!important}
+    /* Ключевые метрики: заголовок блока */
+    section[aria-label="Ключевые метрики"]::before{content:"Обзор";display:block;grid-column:1 / -1;flex:0 0 100%;width:100%;box-sizing:border-box;padding:12px;font-size:18px;line-height:24px;font-weight:560;color:#000}
     /* Ключевые метрики: графики-спарклайны скрыты */
     section[aria-label="Ключевые метрики"] svg.h-7{display:none}
     /* Виджет «Бонус от продвижения» (Figma, узел 16:107) */
@@ -748,8 +753,8 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211o"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211o">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211q"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211q">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -875,9 +880,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261211o"></script>
-    <script src="./assistant.js?v=20261211o"></script>
-    <script src="./research.js?v=20261211o"></script>
+    <script src="./create-modal.js?v=20261211q"></script>
+    <script src="./assistant.js?v=20261211q"></script>
+    <script src="./research.js?v=20261211q"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';
@@ -912,6 +917,9 @@ const v=t.nodeValue.trim();if(v!=='Обзор'&&!G.includes(v))return;
 const g=now();if(v!==g)t.nodeValue=g};
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(run,60000);window.addEventListener('hashchange',run);run()})();
+(()=>{const st=document.createElement('style');st.textContent='section[aria-label="Ключевые метрики"]{position:relative}section[aria-label="Ключевые метрики"] > .wb-per-moved{position:absolute;top:8px;right:12px;z-index:5;margin:0!important}';document.head.appendChild(st);
+const mv=()=>{const sec=document.querySelector('main section[aria-label="Ключевые метрики"]');const sw=document.querySelector('main > div:first-child > div:nth-child(2)');if(!sec||!sw||sec.contains(sw))return;sw.classList.add('wb-per-moved');sec.insertBefore(sw,sec.firstChild)};
+setInterval(mv,400);mv()})();
 </script>
 <div id="rs-narrow" role="alert"><div class="b"><div class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h1>Откройте на большом мониторе</h1><p>Пожалуйста, откройте кабинет на экране шириной более 1200 px — так все страницы отображаются корректно.</p></div></div>
   </body>
