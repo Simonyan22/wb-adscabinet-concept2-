@@ -752,8 +752,8 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211x"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211x">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211y"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211y">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -879,9 +879,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261211x"></script>
-    <script src="./assistant.js?v=20261211x"></script>
-    <script src="./research.js?v=20261211x"></script>
+    <script src="./create-modal.js?v=20261211y"></script>
+    <script src="./assistant.js?v=20261211y"></script>
+    <script src="./research.js?v=20261211y"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';
@@ -902,7 +902,51 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
  #rs-narrow h1{margin:0 0 8px;font-size:20px;line-height:28px;font-weight:600;color:#1B1B1F}
  #rs-narrow p{margin:0;font-size:15px;line-height:22px;color:#6B6B76}
 }</style>
-  </head>
+  <style data-wb="channels">
+/* Вклад каналов (Figma 611:44917) */
+.wbc-head{display:flex;align-items:center;gap:8px}
+.wbc-head h2{margin:0}
+.wbc-all{margin-left:8px;display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:#3b82f6;font-size:14px;font-weight:554;letter-spacing:.3px;cursor:pointer}
+.wbc-all:hover{background:rgba(59,130,246,.08)}
+.wbc-card{background:#fff;border-radius:14px;margin-bottom:4px}
+.wbc-card:last-child{margin-bottom:0}
+.wbc-top{padding:18px 16px;display:flex;flex-direction:column;gap:16px}
+.wbc-lead{margin:0;font-size:14px;line-height:20px;color:rgba(0,0,0,.72)}
+.wbc-chs{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.wbc-fact{flex:0 0 223px;box-sizing:border-box;background:#fcf5ff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.wbc-fact-l{font-size:14px;line-height:20px;letter-spacing:.3px;color:rgba(0,0,0,.48)}
+.wbc-fact-v{font-size:22px;line-height:28px;font-weight:600;letter-spacing:.4px;color:#000}
+.wbc-cards{flex:1 1 480px;min-width:0;display:flex;flex-wrap:wrap;gap:12px}
+.wbc-ch{flex:1 1 220px;min-width:0;box-sizing:border-box;border:1px solid #dcdce1;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.wbc-ch-n{margin:0;font-size:16.8px;line-height:24px;font-weight:554;letter-spacing:.4px;color:#000}
+.wbc-ch-d{margin:0;font-size:14px;line-height:20px;letter-spacing:.3px;color:rgba(0,0,0,.72)}
+.wbc-ok{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 6px;font-size:14px;font-weight:500;letter-spacing:.3px;color:#22c55e}
+.wbc-btn{min-height:36px;padding:6px 10px;min-width:145px;border:0;border-radius:10px;background:#f0f0f2;color:#000;font-size:14px;font-weight:500;letter-spacing:.3px;cursor:pointer}
+.wbc-btn:hover{background:#e6e6ea}
+.wbc-body{display:flex;flex-wrap:wrap;gap:0;overflow:hidden}
+.wbc-main{flex:1 1 520px;min-width:0;padding:12px 0 12px}
+.wbc-seg{margin:0 12px;display:flex;width:min(400px,calc(100% - 24px));height:28px;padding:2px;box-sizing:border-box;background:#f0f0f2;border-radius:6px}
+.wbc-seg button{flex:1 1 0;min-width:0;border:0;border-radius:4px;background:transparent;color:#000;font-size:14px;font-weight:500;letter-spacing:.3px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbc-seg button.is-on{background:#fff}
+.wbc-bar{display:flex;gap:4px;margin:24px 12px 12px;height:11px}
+.wbc-bar i{display:block;min-width:2px;height:11px;border-radius:3px}
+.wbc-rows{display:flex;flex-direction:column}
+.wbc-row{position:relative;display:flex;align-items:center;gap:6px;min-height:36px;margin:0 12px;padding:0 12px 0 16px;font-size:14px;letter-spacing:.3px;color:#000}
+.wbc-row:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#f6f6f8}
+.wbc-row>i{position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%}
+.wbc-rn{flex:1 1 auto;min-width:0;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbc-row svg{margin-right:auto}
+.wbc-rv{flex:0 0 110px;text-align:right;font-variant-numeric:tabular-nums}
+.wbc-rp{flex:0 0 80px;text-align:right;font-variant-numeric:tabular-nums}
+.wbc-inf{flex:0 0 308px;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:16px;margin:12px 12px 12px 0;border:.5px solid #dcdce1;border-radius:16px;padding:16px;min-width:0;align-items:flex-start}
+.wbc-inf-t{margin:0;font-size:16.8px;line-height:24px;font-weight:554;letter-spacing:.4px;color:#000}
+.wbc-inf-m{display:flex;align-items:center;gap:12px}
+.wbc-av{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:30px;background:#f5e5ff}
+.wbc-inf-v{font-size:25px;line-height:32px;font-weight:600;letter-spacing:.5px;color:#000;white-space:nowrap}
+.wbc-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:16px;background:#e7fcde;color:#166533;font-size:11.2px;line-height:16px;font-weight:500;letter-spacing:.2px}
+@media (max-width:1100px){.wbc-inf{flex:1 1 100%;margin:0 12px 12px}}
+</style>
+</head>
   <body>
     <div id="root"></div>
 <script>
