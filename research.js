@@ -1590,6 +1590,15 @@
       g = el(`<div class="rs-gridov" data-rs="gridov" aria-hidden="true">${'<i></i>'.repeat(8)}</div>`);
       document.body.appendChild(g);
     }
+    let ob = document.querySelector('[data-rs=onb]');
+    if (!ob) {
+      ob = el(`<button class="rs-ai" data-rs="onb" role="switch" aria-label="Онбординг на главной"><span>Онбординг</span><i></i></button>`);
+      document.body.appendChild(ob);
+      ob.addEventListener('click', () => { const on = !store.get('onb', true); store.set('onb', on); window.dispatchEvent(new CustomEvent('wb:onb', { detail: on })); ensureGridToggle(); toast(on ? 'Онбординг включён' : 'Онбординг выключен'); });
+    }
+    { const on = store.get('onb', true); ob.classList.toggle('on', on); ob.setAttribute('aria-checked', on);
+      const show2 = home && !!ai; if (ob.style.display !== (show2 ? '' : 'none')) ob.style.display = show2 ? '' : 'none';
+      if (show2) { const left = Math.round(t.getBoundingClientRect().right + 8) + 'px'; if (ob.style.left !== left) ob.style.left = left; } }
     document.documentElement.classList.toggle('rs-home', home);
     const want = store.get('grid', false);
     t.classList.toggle('on', want); t.setAttribute('aria-checked', want);
