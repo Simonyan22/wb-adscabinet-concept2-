@@ -738,23 +738,20 @@
     @media (min-width:1024px){
       html.rs-home main{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:8px;row-gap:16px;align-content:start}
       html.rs-home main > *{grid-column:1 / -1}
-      html.rs-home main > :first-child{grid-row:1}
+      html.rs-home main > :first-child{order:-1}
       html.rs-home main > .lg\:flex-row.gap-2,html.rs-home main > .flex.flex-col.gap-4{display:contents!important}
-      html.rs-home main > .lg\:flex-row.gap-2 > .flex-1{grid-column:1 / -1;grid-row:2;min-width:0}
-      html.rs-home main > .lg\:flex-row.gap-2 > section{grid-column:1 / span 2;grid-row:3;width:auto!important;min-width:0}
-      html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title){grid-column:3 / span 6;grid-row:3;min-width:0}
+      html.rs-home main > .lg\:flex-row.gap-2 > .flex-1,html.rs-home main > .lg\:flex-row.gap-2 > section,html.rs-home main > .flex.flex-col.gap-4 > div{min-width:0}
+      html.rs-home main > .lg\:flex-row.gap-2 > section{width:auto!important}
       html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title){display:flex}
       html.rs-home main > .flex.flex-col.gap-4 > div:has(#attention-title) > section{flex:1 1 auto;min-width:0}
-      html.rs-home main > .flex.flex-col.gap-4 > div:has(#strategy-title){grid-column:1 / -1;grid-row:4;min-width:0}
-      html.rs-home main > .flex.flex-col.gap-4 > div:has(#channels-title){grid-column:1 / -1;grid-row:5;min-width:0}
       html.rs-home main .grid.lg\:grid-cols-3.gap-1{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
       html.rs-home main .grid.lg\:grid-cols-3.gap-1 > :nth-child(1),html.rs-home main .grid.lg\:grid-cols-3.gap-1 > :nth-child(2){grid-column:span 3}
       html.rs-home main .grid.lg\:grid-cols-3.gap-1 > :nth-child(3){grid-column:span 2}
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211q"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211q">
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261211t"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261211t">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
     window.wbH=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -880,9 +877,9 @@
       new MutationObserver(check).observe(R,{attributes:true,attributeFilter:['class']});check();
     }
     </script>
-    <script src="./create-modal.js?v=20261211q"></script>
-    <script src="./assistant.js?v=20261211q"></script>
-    <script src="./research.js?v=20261211q"></script>
+    <script src="./create-modal.js?v=20261211t"></script>
+    <script src="./assistant.js?v=20261211t"></script>
+    <script src="./research.js?v=20261211t"></script>
 <script>
 // Подзаголовок (1 строка) под «Бонус от продвижения»
 (()=>{const TXT='Как растёт бонус по мере затрат на продвижение';

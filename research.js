@@ -1733,11 +1733,165 @@
   }
   setInterval(() => { try { if (document.querySelector('.wbm [data-rs=detail]')) detailMetrics(); } catch (e) {} }, 400);
 
+
+  /* ---------- «Настроить доску»: порядок, ширина (4–8 колонок) и отключение виджетов главной ---------- */
+  const BW = [
+    { id: 'kpi', name: 'Ключевые метрики', sel: 'main > .lg\\:flex-row.gap-2 > .flex-1', def: 8 },
+    { id: 'bonus', name: 'Бонус от продвижения', sel: 'main > .lg\\:flex-row.gap-2 > section', def: 2, fixed: true },
+    { id: 'attention', name: 'Требует внимания', sel: 'main > .flex.flex-col.gap-4 > div:has(#attention-title)', def: 6 },
+    { id: 'strategy', name: 'Стратегии роста', sel: 'main > .flex.flex-col.gap-4 > div:has(#strategy-title)', def: 8 },
+    { id: 'channels', name: 'Вклад каналов', sel: 'main > .flex.flex-col.gap-4 > div:has(#channels-title)', def: 8 }
+  ];
+  const bwById = id => BW.find(w => w.id === id);
+  const bwPresent = id => !!document.querySelector(bwById(id).sel);
+  const boardState = () => {
+    const s = store.get('board', null) || {}, ids = BW.map(w => w.id);
+    const order = (s.order || []).filter(id => ids.includes(id));
+    ids.forEach(id => { if (!order.includes(id)) order.push(id); });
+    return { order, off: s.off || {}, span: s.span || {} };
+  };
+  const boardIsDefault = s => s.order.every((id, i) => id === BW[i].id) && !Object.values(s.off).some(Boolean) && !Object.keys(s.span).length;
+  function boardLayout(s) {
+    const list = s.order.filter(id => !s.off[id] && bwPresent(id)), spans = {};
+    list.forEach(id => { const w = bwById(id); spans[id] = w.fixed ? 2 : Math.min(8, Math.max(4, s.span[id] || w.def)); });
+    const i = list.indexOf('bonus'); let neigh = null, nextN = false;
+    if (i >= 0) { if (i + 1 < list.length) { neigh = list[i + 1]; nextN = true; } else if (i > 0) neigh = list[i - 1]; }
+    if (neigh) spans[neigh] = 6;
+    return { list, spans, neigh, nextN };
+  }
+  function boardApply() {
+    let st = document.querySelector('style[data-rs=board-css]');
+    if (!st) { st = document.createElement('style'); st.setAttribute('data-rs', 'board-css'); document.head.appendChild(st); }
+    const s = boardState(), L = boardLayout(s), P = id => 'html.rs-home ' + bwById(id).sel;
+    let off = '', on = '';
+    BW.forEach(w => { if (s.off[w.id]) off += `${P(w.id)}{display:none!important}`; });
+    L.list.forEach((id, k) => { on += `${P(id)}{order:${k};grid-column:${id === 'bonus' && L.nextN ? '1 / span 2' : 'span ' + L.spans[id]}}`; });
+    const txt = off + '@media (min-width:1024px){' + on + '}';
+    if (st.textContent !== txt) st.textContent = txt;
+  }
+  const BOARD_CSS = `
+  html.rs-home main > :first-child{order:-1}
+  .rs-board-btn{order:999;margin-bottom:64px;grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:10px;background:#F0F0F2;color:#1B1B1F;font:600 14px/20px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease}
+  .rs-board-btn:hover,.rs-board-btn[aria-expanded=true]{background:#E6E6EA}
+  .rs-board-btn:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+  .rs-bp{position:fixed;z-index:1400;width:392px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px;border-radius:24px;background:#fff;box-shadow:0 12px 40px rgba(20,20,30,.18),0 0 0 1px rgba(20,20,30,.05);font-family:Inter,system-ui,sans-serif;color:#1B1B1F;display:flex;flex-direction:column;gap:8px}
+  .rs-bp-h{margin:0;padding:8px 8px 0;font-size:16px;line-height:24px;font-weight:600}
+  .rs-bp-s{margin:0;padding:0 8px;font-size:13px;line-height:18px;color:#6E6E7A}
+  .rs-bp-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;max-height:min(60vh,420px);overflow-y:auto}
+  .rs-bp-r{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 8px;border-radius:12px;background:#fff}
+  .rs-bp-r:hover{background:#F6F6F8}
+  .rs-bp-r.drag{opacity:.45;background:#F3EBFF}
+  .rs-bp-r.off .rs-bp-n{color:#8E8E99}
+  .rs-bp-cb{position:relative;flex:none;width:24px;height:24px}
+  .rs-bp-cb input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .rs-bp-cb i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #C9C9D1;color:transparent;transition:background-color .15s ease,box-shadow .15s ease}
+  .rs-bp-cb input:checked + i{background:#9C45FD;box-shadow:none;color:#fff}
+  .rs-bp-cb input:focus-visible + i{outline:2px solid #9C45FD;outline-offset:2px}
+  .rs-bp-n{flex:1 1 auto;min-width:0;font-size:15px;line-height:20px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rs-bp-w{flex:none;height:32px;padding:0 24px 0 10px;border:0;border-radius:8px;background:#F2F2F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235E5E69' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 8px center/12px no-repeat;font:500 13px/18px Inter,system-ui,sans-serif;color:#1B1B1F;appearance:none;-webkit-appearance:none;cursor:pointer}
+  .rs-bp-w:disabled{cursor:default;color:#8E8E99;background-image:none;padding-right:10px}
+  .rs-bp-w:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+  .rs-bp-g{flex:none;display:grid;place-items:center;width:28px;height:32px;border:0;border-radius:8px;background:transparent;color:#B9B9C4;cursor:grab;touch-action:none}
+  .rs-bp-g:hover{color:#6E6E7A;background:#F2F2F5}
+  .rs-bp-g:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+  .rs-bp-f{display:flex;align-items:center;gap:8px;padding-top:4px}
+  .rs-bp-rs{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:12px;background:#F6F6F8;color:#1B1B1F;font:500 14px/20px Inter,system-ui,sans-serif;cursor:pointer}
+  .rs-bp-rs:hover:not(:disabled){background:#EEEEF2}
+  .rs-bp-rs:disabled{color:#A8A8B3;cursor:default}
+  .rs-bp-rs:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+  html.rs-home main > .flex.flex-col.gap-4 > div{cursor:default!important}
+  @container wbk (max-width:820px){section[aria-label="Ключевые метрики"] > div.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+  @container wbk (max-width:520px){section[aria-label="Ключевые метрики"] > div.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  html.rs-home main > .lg\\:flex-row.gap-2 > .flex-1{container:wbk / inline-size}
+  html.rs-home main > .flex.flex-col.gap-4 > div:has(#strategy-title){container:wbs / inline-size}
+  @container wbs (max-width:900px){html.rs-home main .grid.lg\\:grid-cols-3.gap-1{grid-template-columns:repeat(2,minmax(0,1fr))}html.rs-home main .grid.lg\\:grid-cols-3.gap-1 > :nth-child(n){grid-column:span 1}html.rs-home main .grid.lg\\:grid-cols-3.gap-1 > :nth-child(3){grid-column:1 / -1}}
+  @container wbs (max-width:560px){html.rs-home main .grid.lg\\:grid-cols-3.gap-1{grid-template-columns:minmax(0,1fr)}html.rs-home main .grid.lg\\:grid-cols-3.gap-1 > :nth-child(n){grid-column:1 / -1}}
+  `;
+  let bpOpen = false, bpClose = null;
+  function boardPanel(btn) {
+    const old = document.querySelector('[data-rs=board-pop]'); if (old) { old.remove(); }
+    const pop = el(`<div class="rs-bp" data-rs="board-pop" role="dialog" aria-label="Настройка доски"></div>`);
+    const GRIP = '<svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="4" r="1.6"/><circle cx="10.5" cy="4" r="1.6"/><circle cx="3.5" cy="10" r="1.6"/><circle cx="10.5" cy="10" r="1.6"/><circle cx="3.5" cy="16" r="1.6"/><circle cx="10.5" cy="16" r="1.6"/></svg>';
+    const TICK = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+    const ERASER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20H9l-5-5a2 2 0 010-2.8l9-9a2 2 0 012.8 0l5 5a2 2 0 010 2.8L13 20"/><path d="M8 11l7 7"/></svg>';
+    const save = s => { store.set('board', s); boardApply(); };
+    const render = () => {
+      const s = boardState(), L = boardLayout(s);
+      const ids = s.order.filter(bwPresent);
+      pop.innerHTML = `<h3 class="rs-bp-h">Настроить доску</h3><p class="rs-bp-s">Меняйте порядок перетаскиванием, отключайте виджеты и задавайте ширину от 4 до 8 колонок.</p><ul class="rs-bp-l" role="list"></ul><div class="rs-bp-f"><button type="button" class="rs-bp-rs" ${boardIsDefault(s) ? 'disabled' : ''}>${ERASER}Сбросить настройки</button></div>`;
+      const ul = pop.querySelector('ul');
+      ids.forEach(id => {
+        const w = bwById(id), on = !s.off[id], sp = L.spans[id] || (w.fixed ? 2 : Math.min(8, Math.max(4, s.span[id] || w.def)));
+        const locked = w.fixed || (L.neigh === id && on);
+        const opts = w.fixed ? `<option>2 кол.</option>` : [4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === sp ? 'selected' : ''}>${n} кол.</option>`).join('');
+        const li = el(`<li class="rs-bp-r ${on ? '' : 'off'}" data-id="${id}" draggable="true"><label class="rs-bp-cb"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Показывать: ${esc(w.name)}"><i>${TICK}</i></label><span class="rs-bp-n">${esc(w.name)}</span><select class="rs-bp-w" aria-label="Ширина: ${esc(w.name)}" ${locked || !on ? 'disabled' : ''} title="${w.fixed ? 'Ширина фиксирована: 2 колонки' : locked ? 'Рядом с «Бонус от продвижения» виджет занимает 6 колонок' : 'Ширина виджета'}">${locked && !w.fixed ? '<option>6 кол.</option>' : opts}</select><button type="button" class="rs-bp-g" aria-label="Переместить: ${esc(w.name)}. Стрелки вверх и вниз меняют порядок" title="Перетащите или нажмите ↑ ↓">${GRIP}</button></li>`);
+        ul.appendChild(li);
+      });
+      const order = () => [...ul.children].map(li => li.dataset.id);
+      const commitOrder = () => { const s2 = boardState(), shown = order(), rest = s2.order.filter(id => !shown.includes(id)); s2.order = shown.concat(rest); save(s2); };
+      ul.addEventListener('change', e => {
+        const li = e.target.closest('li'); if (!li) return; const s2 = boardState(), id = li.dataset.id;
+        if (e.target.matches('input')) { s2.off[id] = !e.target.checked; save(s2); render(); }
+        else if (e.target.matches('select')) { s2.span[id] = +e.target.value; save(s2); render(); }
+      });
+      let dragEl = null;
+      ul.addEventListener('dragstart', e => { const li = e.target.closest('li'); if (!li) return; dragEl = li; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', li.dataset.id); } catch (x) {} });
+      ul.addEventListener('dragover', e => {
+        if (!dragEl) return; e.preventDefault();
+        const t = e.target.closest('li'); if (!t || t === dragEl) return;
+        const r = t.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+        const ref = after ? t.nextElementSibling : t; if (ref !== dragEl) ul.insertBefore(dragEl, ref);
+      });
+      ul.addEventListener('drop', e => e.preventDefault());
+      ul.addEventListener('dragend', () => { if (!dragEl) return; dragEl.classList.remove('drag'); dragEl = null; commitOrder(); render(); });
+      ul.addEventListener('keydown', e => {
+        const g = e.target.closest('.rs-bp-g'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+        e.preventDefault(); const li = g.closest('li'), id = li.dataset.id;
+        if (e.key === 'ArrowUp' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+        else if (e.key === 'ArrowDown' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+        else return;
+        commitOrder(); render(); const n = pop.querySelector(`li[data-id="${id}"] .rs-bp-g`); if (n) n.focus();
+      });
+      pop.querySelector('.rs-bp-rs').addEventListener('click', () => { store.set('board', null); boardApply(); render(); });
+    };
+    render();
+    document.body.appendChild(pop);
+    const place = () => {
+      const r = btn.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+      let top = r.top - h - 8; if (top < 8) top = Math.min(r.bottom + 8, innerHeight - h - 8);
+      pop.style.top = Math.max(8, top) + 'px'; pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    };
+    place();
+    const onDoc = e => { if (!pop.contains(e.target) && !btn.contains(e.target)) close(); };
+    const onKey = e => { if (e.key === 'Escape') { close(); btn.focus(); } };
+    const close = () => { pop.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', onDoc, true); document.removeEventListener('keydown', onKey, true); removeEventListener('resize', place); bpOpen = false; bpClose = null; };
+    document.addEventListener('pointerdown', onDoc, true); document.addEventListener('keydown', onKey, true); addEventListener('resize', place);
+    btn.setAttribute('aria-expanded', 'true'); bpOpen = true; bpClose = close;
+    const first = pop.querySelector('input'); if (first) first.focus();
+  }
+  let bpDragBlock = false;
+  function ensureBoard() {
+    if (!document.querySelector('style[data-rs=board-style]')) { const st = document.createElement('style'); st.setAttribute('data-rs', 'board-style'); st.textContent = BOARD_CSS; document.head.appendChild(st); }
+    boardApply();
+    const home = /^#?\/?$/.test(location.hash), m = document.querySelector('main');
+    let b = document.querySelector('[data-rs=board]');
+    if (!home || !m) { if (b) b.remove(); if (bpClose) bpClose(); return; }
+    if (!b) {
+      b = el(`<button type="button" class="rs-board-btn" data-rs="board" aria-haspopup="dialog" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Настроить доску</button>`);
+      b.addEventListener('click', () => { if (bpOpen) bpClose(); else boardPanel(b); });
+    }
+    if (b.parentElement !== m || m.lastElementChild !== b) m.appendChild(b);
+    if (!bpDragBlock) {
+      bpDragBlock = true;
+      // старое перетаскивание блоков на главной отключено: порядок задаётся в «Настроить доску»
+      document.addEventListener('pointerdown', e => { if (!/^#?\/?$/.test(location.hash)) return; const t = e.target; if (t.closest && t.closest('main > .flex.flex-col.gap-4 > div') && !t.closest('input,select,textarea')) e.stopPropagation(); }, true);
+    }
+  }
   /* ---------- наблюдатель ---------- */
   let qd = 0;
   const tick = () => {
     qd = 0;
-    try { ensureHome(); ensureFinance(); ensureAiToggle(); ensureGridToggle(); ensurePeriod(); } catch (e) { console.warn('rs home', e); }
+    try { ensureHome(); ensureFinance(); ensureAiToggle(); ensureGridToggle(); ensurePeriod(); ensureBoard(); } catch (e) { console.warn('rs home', e); }
     try { ensurePortfolio(); ensureSearchHint(); applyFilter(); paintTags(); paintPauseReasons(); ensureMassBar(); ensureProductBudget(); ensureProductLimit(); fixProdCells(); equalProdCells(); alignToggles(); } catch (e) { console.warn('rs list', e); }
     try { ensureCampaign(); ensureMassDrawer(); ensureDetail(); } catch (e) { console.warn('rs cp', e); }
     try { ensureAssistant(); } catch (e) { console.warn('rs ai', e); }
